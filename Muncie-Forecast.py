@@ -4,7 +4,7 @@ import ssl
 from urllib.request import urlopen
 
 def main():
-    # Creates a url to get weather data for Muncie, IN
+    # First url; creates a url to get weather data for Muncie, IN
     location = "40.1934,-85.3864"
     url = f"https://api.weather.gov/points/{location}" # uses f-string for formatting
     context = ssl._create_unverified_context()
@@ -16,7 +16,7 @@ def main():
     # pulls the forecast URL from the parsed JSON data, which is nested under the "properties" key
     forecast_url = weatherData["properties"]["forecast"]
 
-    # Fetch the 7-day 12-hour forecast
+    # Second url; fetch the 7-day 12-hour forecast
     forecast_response = urlopen(forecast_url, context=context) # opens the forecast URL
     forecast_data = json.loads(forecast_response.read()) # parses the JSON data from the forecast response
 
